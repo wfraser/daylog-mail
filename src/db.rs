@@ -146,9 +146,9 @@ impl<T> RusqliteResultExt for Result<T, rusqlite::Error> {
         matches!(self, Err(rusqlite::Error::SqliteFailure(
             rusqlite::ffi::Error {
                 code: rusqlite::ErrorCode::ConstraintViolation,
-                extended_code: 2067, // SQLITE_CONSTRAINT_UNIQUE
+                extended_code,
             },
             ..
-        )))
+        )) if extended_code.get() == 2067) // SQLITE_CONSTRAINT_UNIQUE
     }
 }
